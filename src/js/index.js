@@ -11,9 +11,9 @@ const updateTimerOne = (time) => {
 
 startOneRef.addEventListener("click", () => {
     if (intervalOneId !== null) return;
-        startOneRef.disabled = true;
-
+    startOneRef.disabled = true;
     intervalOneId = setInterval(() => {
+        minute -= 1;
         if (minute === 30) {
             alert("3алишилось менше половини часу!!!")
         }
@@ -24,7 +24,6 @@ startOneRef.addEventListener("click", () => {
             minute = 1 *60;
             return;
         }
-        minute -= 1;
         updateTimerOne(minute);
     }, 1000);
 });

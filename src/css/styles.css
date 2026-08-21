@@ -1,3 +1,7 @@
+body{
+  margin: 0 auto;
+}
+
 .titleOne {
   font-family: 'Courier New', Courier, monospace;
   font-size: 3rem;
