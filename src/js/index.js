@@ -21,6 +21,7 @@ startOneRef.addEventListener("click", () => {
             clearInterval(intervalOneId);
             intervalOneId = null;
             startOneRef.disabled = false;
+            minute = 1 *60;
             return;
         }
         minute -= 1;
