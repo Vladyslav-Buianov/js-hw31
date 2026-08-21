@@ -716,52 +716,59 @@ function hmrAccept(bundle /*: ParcelRequire */ , id /*: string */ ) {
 },{}],"6kb64":[function(require,module,exports,__globalThis) {
 const titleOneRef = document.querySelector(".titleOne");
 const startOneRef = document.querySelector(".startOne");
-let timerOne = 60;
+let minute = 60;
 let intervalOneId = null;
-const updateTimerOne = ()=>{
-    const minutes = Math.floor(timerOne / 60);
-    const seconds = timerOne % 60;
+const updateTimerOne = (time)=>{
+    const minutes = Math.floor(time / 60);
+    const seconds = time % 60;
     titleOneRef.textContent = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 };
 startOneRef.addEventListener("click", ()=>{
     if (intervalOneId !== null) return;
+    startOneRef.disabled = true;
     intervalOneId = setInterval(()=>{
-        if (timerOne === 30) alert("3\u0430\u043B\u0438\u0448\u0438\u043B\u043E\u0441\u044C \u043C\u0435\u043D\u0448\u0435 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0438 \u0447\u0430\u0441\u0443!!!");
-        if (timerOne === 0) {
+        if (minute === 30) alert("3\u0430\u043B\u0438\u0448\u0438\u043B\u043E\u0441\u044C \u043C\u0435\u043D\u0448\u0435 \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0438 \u0447\u0430\u0441\u0443!!!");
+        if (minute === 0) {
             clearInterval(intervalOneId);
             intervalOneId = null;
+            startOneRef.disabled = false;
             return;
         }
-        timerOne -= 1;
-        updateTimerOne(timerOne);
+        minute -= 1;
+        updateTimerOne(minute);
     }, 1000);
 });
-updateTimerOne(timerOne);
+updateTimerOne(minute);
 const titleTwoRef = document.querySelector(".titleTwo");
 const startTwoRef = document.querySelector(".startTwo");
-let timerTwo = 30;
+let totalMs = 30000;
 let intervalTwoId = null;
-const updateTimerTwo = ()=>{
-    const seconds = Math.floor(timerTwo);
-    const millis = Math.floor(timerTwo % 1 * 1000);
-    titleTwoRef.setAttribute('data-time', `${String(seconds).padStart(2, "0")}:${String(millis).padStart(3, "0")}`);
-    titleTwoRef.textContent = `${String(seconds).padStart(2, "0")}:${String(millis).padStart(3, "0")}`;
+const updateTimerTwo = (msLeft)=>{
+    const seconds = Math.floor(msLeft / 1000);
+    const millis = msLeft % 1000;
+    const formattedTime = `${String(seconds).padStart(2, "0")}:${String(millis).padStart(3, "0")}`;
+    titleTwoRef.setAttribute('data-time', formattedTime);
+    titleTwoRef.textContent = formattedTime;
 };
 startTwoRef.addEventListener("click", ()=>{
     if (intervalTwoId !== null) return;
+    startTwoRef.disabled = true;
+    const step = 10;
     intervalTwoId = setInterval(()=>{
-        if (timerTwo === 10) titleTwoRef.classList.add("glitch");
-        if (timerTwo === 0) {
+        totalMs -= step;
+        if (totalMs <= 10000 && !titleTwoRef.classList.contains("glitch")) titleTwoRef.classList.add("glitch");
+        if (totalMs <= 0) {
+            totalMs = 0;
             clearInterval(intervalTwoId);
-            titleTwoRef.classList.remove("glitch");
             intervalTwoId = null;
-            return;
+            titleTwoRef.classList.remove("glitch");
+            startTwoRef.disabled = false;
+            totalMs = 30000;
         }
-        timerTwo -= 1;
-        updateTimerTwo(timerTwo);
-    }, 1);
+        updateTimerTwo(totalMs);
+    }, 10);
 });
-updateTimerTwo(timerTwo);
+updateTimerTwo(totalMs);
 
 },{}]},["6DHTQ","6kb64"], "6kb64", "parcelRequire808c", {})
 
