@@ -1,61 +1,68 @@
 const titleOneRef = document.querySelector(".titleOne");
 const startOneRef = document.querySelector(".startOne")
-let timerOne = 1 * 60;
+let minute = 1 * 60;
 let intervalOneId = null;
 
-const updateTimerOne = () => {
-    const minutes = Math.floor(timerOne / 60);
-    const seconds = timerOne % 60;
+const updateTimerOne = (time) => {
+    const minutes = Math.floor(time / 60);
+    const seconds = time % 60;
     titleOneRef.textContent = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 };
 
 startOneRef.addEventListener("click", () => {
     if (intervalOneId !== null) return;
+        startOneRef.disabled = true;
 
     intervalOneId = setInterval(() => {
-        if (timerOne === 30) {
+        if (minute === 30) {
             alert("3алишилось менше половини часу!!!")
         }
-        if (timerOne === 0) {
+        if (minute === 0) {
             clearInterval(intervalOneId);
             intervalOneId = null;
+            startOneRef.disabled = false;
             return;
         }
-        timerOne -= 1;
-        updateTimerOne(timerOne);
+        minute -= 1;
+        updateTimerOne(minute);
     }, 1000);
 });
 
-updateTimerOne(timerOne);
+updateTimerOne(minute);
 
 const titleTwoRef = document.querySelector(".titleTwo");
-const startTwoRef = document.querySelector(".startTwo")
-let timerTwo = 30;
+const startTwoRef = document.querySelector(".startTwo");
+
+let totalMs = 30 * 1000;
 let intervalTwoId = null;
 
-const updateTimerTwo = () => {
-    const seconds = Math.floor(timerTwo);
-    const millis = Math.floor((timerTwo % 1) * 1000);
-    titleTwoRef.setAttribute('data-time', `${String(seconds).padStart(2, "0")}:${String(millis).padStart(3, "0")}`);
-    titleTwoRef.textContent = `${String(seconds).padStart(2, "0")}:${String(millis).padStart(3, "0")}`;
+const updateTimerTwo = (msLeft) => {
+    const seconds = Math.floor(msLeft / 1000);
+    const millis = msLeft % 1000;  
+    const formattedTime = `${String(seconds).padStart(2, "0")}:${String(millis).padStart(3, "0")}`;
+    titleTwoRef.setAttribute('data-time', formattedTime);
+    titleTwoRef.textContent = formattedTime;
 };
 
 startTwoRef.addEventListener("click", () => {
     if (intervalTwoId !== null) return;
-
+    startTwoRef.disabled = true;
+    const step = 10; 
     intervalTwoId = setInterval(() => {
-        if (timerTwo === 10) {
+        totalMs -= step;
+        if (totalMs <= 10000 && !titleTwoRef.classList.contains("glitch")) {
             titleTwoRef.classList.add("glitch");
         }
-        if (timerTwo === 0) {
+        if (totalMs <= 0) {
+            totalMs = 0;
             clearInterval(intervalTwoId);
-            titleTwoRef.classList.remove("glitch")
             intervalTwoId = null;
-            return;
+            titleTwoRef.classList.remove("glitch");
+            startTwoRef.disabled = false;
+            totalMs = 30 * 1000;
         }
-        timerTwo -= 1;
-        updateTimerTwo(timerTwo);
-    }, 1);
+        updateTimerTwo(totalMs);
+    }, 10);
 });
 
-updateTimerTwo(timerTwo);
+updateTimerTwo(totalMs);
